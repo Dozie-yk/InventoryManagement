@@ -13,12 +13,24 @@ def calculate_total_stock_value(items):
     return sum(item["quantity"] * item["price"] for item in items)
 
 
+def average_price(items):
+    """
+    Calculates the average price of all inventory items.
+    Returns 0 if the inventory list is empty.
+    """
+    if not items:
+        return 0
+
+    return sum(item["price"] for item in items) / len(items)
+
+
 print("=" * 45)
 print("Inventory Report")
 print("=" * 45)
 
 for item in inventory:
     total = item["quantity"] * item["price"]
+
     print(
         f"{item['item_name']:<12}"
         f"Qty: {item['quantity']:<3}"
@@ -46,6 +58,11 @@ print()
 print(
     f"Total Inventory Value: "
     f"${calculate_total_stock_value(inventory)}"
+)
+
+print(
+    f"Average Item Price: "
+    f"${average_price(inventory):.2f}"
 )
 
 print("=" * 45)
