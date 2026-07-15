@@ -1,0 +1,46 @@
+from inventory import inventory
+from utils.helpers import highest_stock_item, lowest_stock_item
+
+
+def calculate_total_stock_value(items):
+    return sum(item["quantity"] * item["price"] for item in items)
+
+
+print("=" * 45)
+print("Inventory Report")
+print("=" * 45)
+
+for item in inventory:
+    total = item["quantity"] * item["price"]
+    print(
+        f"{item['item_name']:<12}"
+        f"Qty: {item['quantity']:<3}"
+        f"Price: ${item['price']:<5}"
+        f"Value: ${total}"
+    )
+
+print()
+
+highest = highest_stock_item(inventory)
+lowest = lowest_stock_item(inventory)
+
+print(
+    f"Highest Stock Value : "
+    f"{highest['item_name']}"
+)
+
+print(
+    f"Lowest Stock Value : "
+    f"{lowest['item_name']}"
+)
+
+print()
+
+print(
+    f"Total Inventory Value: "
+    f"${calculate_total_stock_value(inventory)}"
+)
+
+print("=" * 45)
+print("Program completed successfully.")
+print("=" * 45)
