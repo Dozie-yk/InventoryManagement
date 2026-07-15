@@ -1,3 +1,6 @@
+"""
+Inventory data for the Inventory Management System.
+"""
 inventory = [
     {"item_name": "Laptop", "quantity": 10, "price": 850},
     {"item_name": "Keyboard", "quantity": 25, "price": 35},

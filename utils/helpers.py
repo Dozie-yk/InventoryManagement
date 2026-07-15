@@ -1,3 +1,6 @@
+"""
+Helper functions for inventory analysis.
+"""
 def highest_stock_item(items):
     """
     Returns the item with the highest total stock value.
