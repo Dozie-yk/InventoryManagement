@@ -1,9 +1,18 @@
 """
 Inventory data for the Inventory Management System.
+
+This data will be migrated into the SQLite database.
 """
-inventory = [
-    {"item_name": "Laptop", "quantity": 10, "price": 850},
-    {"item_name": "Keyboard", "quantity": 25, "price": 35},
-    {"item_name": "Mouse", "quantity": 40, "price": 20},
-    {"item_name": "Monitor", "quantity": 15, "price": 220},
+
+
+inventory_data = [
+
+    ("Laptop", 10, 850),
+
+    ("Keyboard", 25, 35),
+
+    ("Mouse", 40, 20),
+
+    ("Monitor", 15, 220)
+
 ]

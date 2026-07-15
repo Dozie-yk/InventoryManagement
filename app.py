@@ -4,7 +4,9 @@ Main application file.
 Responsible only for displaying output.
 """
 
+
 from models import InventoryItem
+
 from controllers import (
     calculate_total_stock,
     average_price,
@@ -12,23 +14,48 @@ from controllers import (
     lowest_item
 )
 
+from database import (
+    create_table,
+    insert_inventory,
+    get_inventory
+)
+
+from inventory import inventory_data
+
+
+
+# Create database table
+create_table()
+
+
+# Insert inventory data into SQLite
+insert_inventory(inventory_data)
+
+
+
+# Load inventory from database
+
+rows = get_inventory()
+
 
 inventory = [
 
-    InventoryItem("Laptop", 5, 800),
+    InventoryItem(
+        item_name=row[0],
+        quantity=row[1],
+        price=row[2]
+    )
 
-    InventoryItem("Mouse", 20, 25),
-
-    InventoryItem("Keyboard", 10, 45),
-
-    InventoryItem("Monitor", 7, 200)
+    for row in rows
 
 ]
+
 
 
 print("=" * 55)
 print("       INVENTORY MANAGEMENT REPORT")
 print("=" * 55)
+
 
 
 for item in inventory:
