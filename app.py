@@ -3,6 +3,13 @@ from utils.helpers import highest_stock_item, lowest_stock_item
 
 
 def calculate_total_stock_value(items):
+    """
+    Calculates the total value of all inventory items.
+    Returns 0 if the inventory list is empty.
+    """
+    if not items:
+        return 0
+
     return sum(item["quantity"] * item["price"] for item in items)
 
 
