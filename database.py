@@ -54,7 +54,8 @@ def create_table():
 
 def insert_inventory(items):
     """
-    Inserts inventory items into database.
+    Inserts inventory items into SQLite database.
+    Prevents duplicate records.
     """
 
     connection = get_connection()
@@ -62,16 +63,25 @@ def insert_inventory(items):
     cursor = connection.cursor()
 
 
-    cursor.executemany(
-        """
-        INSERT INTO inventory
-        (item_name, quantity, price)
-
-        VALUES (?, ?, ?)
-        """,
-
-        items
+    cursor.execute(
+        "SELECT COUNT(*) FROM inventory"
     )
+
+    count = cursor.fetchone()[0]
+
+
+    if count == 0:
+
+        cursor.executemany(
+            """
+            INSERT INTO inventory
+            (item_name, quantity, price)
+
+            VALUES (?, ?, ?)
+            """,
+
+            items
+        )
 
 
     connection.commit()

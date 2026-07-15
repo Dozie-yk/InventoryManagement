@@ -1,0 +1,15 @@
+version: "3.8"
+
+services:
+
+  inventory-app:
+
+    build: .
+
+    container_name: inventory_management_app
+
+    volumes:
+      - .:/app
+
+    command:
+      python app.py
