@@ -24,9 +24,9 @@ def average_price(items):
     return sum(item["price"] for item in items) / len(items)
 
 
-print("=" * 45)
-print("Inventory Report")
-print("=" * 45)
+print("=" * 55)
+print("          INVENTORY MANAGEMENT REPORT")
+print("=" * 55)
 
 for item in inventory:
     total = item["quantity"] * item["price"]
@@ -65,6 +65,6 @@ print(
     f"${average_price(inventory):.2f}"
 )
 
-print("=" * 45)
-print("Program completed successfully.")
-print("=" * 45)
+print("=" * 55)
+print("Inventory analysis completed successfully.")
+print("=" * 55)
